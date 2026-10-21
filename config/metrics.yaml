@@ -1,0 +1,1138 @@
+# method:
+# Возможные значения: source, calculated, source_or_calculated
+# source - определяется в companies.yaml
+
+# time_type:
+# Возможные значения: period, point_in_time
+
+# unit:
+# Возможные значения: RUB, numeric
+
+# statement:
+# Указывает основную форму финансовой отчетности, к которой относится показатель
+# по своему экономическому смыслу, не любой отчет, где он может повторяться.
+#
+# Возможные значения:
+#   income_statement      — отчет о прибыли или убытке и прочем совокупном доходе
+#   balance_sheet         — отчет о финансовом положении (бухгалтерский баланс)
+#   cash_flow_statement   — отчет о движении денежных средств
+#   changes_in_equity     — отчет об изменениях в капитале
+#   notes                 — примечания к финансовой отчетности, если показатель
+#                           не раскрывается в основных отчетных формах
+#   null                  — показатель не относится к одной форме отчетности
+#
+# Если показатель повторяется в другой форме, отдельная метрика не создается.
+# Например, profit_before_tax относится к income_statement, хотя также используется
+# в cash_flow_statement при расчете операционного денежного потока.
+#
+# Конкретный документ, из которого извлекается значение, определяется
+# настройками источников в companies.yaml.
+
+# section:
+# Возможные значения:
+#
+# Баланс:
+#   non_current_assets                 — внеоборотные активы
+#   current_assets                     — оборотные активы
+#   assets                             — итого активы
+#   equity                             — капитал
+#   non_current_liabilities            — долгосрочные обязательства
+#   current_liabilities                — краткосрочные обязательства
+#   liabilities                        — итого обязательства
+#   equity_and_liabilities             — итого капитал и обязательства
+#
+# Отчет о движении денежных средств:
+#   operating_activities               — операционная деятельность
+#   investing_activities               — инвестиционная деятельность
+#   financing_activities               — финансовая деятельность
+#   cash_reconciliation                — сверка изменения денежных средств
+#
+# Примечания и аналитические разделы:
+#   employee_benefits                    — расходы на персонал
+#   finance_income_details               — детализация финансовых доходов
+#   property_plant_and_equipment_details — детализация основных средств
+#   liquidity                            — денежные средства, депозиты и ликвидность
+#   share_capital_details                — детализация акционерного капитала и акций
+#   debt_and_liquidity                   — долг, чистый долг и доступная ликвидность
+#   commitments                          — договорные и капитальные обязательства
+#   related_parties                      — операции и остатки со связанными сторонами
+#
+# Прочее:
+#   null                                — показатель не относится к одному конкретному смысловому разделу
+
+
+metrics:
+# =========================================================
+# 1. ФИНАНСОВЫЕ ПОКАЗАТЕЛИ
+# =========================================================
+  
+  # =========================================================
+  # 1.1 ОТЧЕТ О ФИНАНСОВЫХ РЕЗУЛЬТАТАХ И ПРОЧЕМ СОВОКУПНОМ ДОХОДЕ
+  # =========================================================
+
+  revenue:
+    name: "Выручка"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  cost_of_sales:
+    name: "Себестоимость продаж"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+  
+  gross_profit:
+    name: "Валовая прибыль"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+  
+  general_and_administrative_expenses:
+    name: "Общехозяйственные и административные расходы"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  selling_expenses:
+    name: "Коммерческие расходы"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+  
+  other_operating_income_expenses_net:
+    name: "Прочие операционные доходы/(расходы), нетто"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  operating_profit:
+    name: "Операционная прибыль/(операционный убыток)"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+  
+  finance_income:
+    name: "Финансовые доходы"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement    
+    breakdowns:      
+      by_type:
+        dimensions:
+          income_type:
+            deposit_interest: "Процентные доходы по депозитам"
+            concessional_loans: "Доход по льготным кредитам"
+            other_interest: "Прочие процентные доходы"
+
+  finance_costs:
+    name: "Финансовые расходы"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+    breakdowns:
+      by_type:
+        dimensions:
+          expense_type:
+            borrowings_interest: "Процентные расходы по кредитам и займам"
+            bonds_interest: "Процентные расходы по облигациям"
+            provisions_interest: "Процентные расходы по резервам"
+            other_interest: "Прочие процентные расходы"
+
+  impairment_loss_on_assets:
+    name: "Убыток от обесценения активов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  change_in_land_reclamation_provision:
+    name: "Изменение резерва под рекультивацию земель"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  net_foreign_exchange_gain_loss:
+    name: "Прибыль/(убыток) по курсовым разницам, нетто"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  other_expenses_net:
+    name: "Прочие расходы, нетто"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  profit_before_tax:
+    name: "Прибыль/(убыток) до налогообложения"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  income_tax_expense:
+    name: "Расход по налогу на прибыль"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  net_income:
+    name: "Прибыль/(убыток) за период"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  other_comprehensive_income_net_of_tax:
+    name: "Прочий совокупный доход/(расход), за вычетом налога на прибыль"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  total_comprehensive_income:
+    name: "Итого совокупный доход/(расход) за период"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  net_income_attributable_to_parent:
+    name: "Прибыль/(убыток), приходящаяся на акционеров материнской компании"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  net_income_attributable_to_nci:
+    name: "Прибыль/(убыток), приходящаяся на неконтролирующие доли участия"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  comprehensive_income_attributable_to_parent:
+    name: "Совокупный доход/(расход), приходящийся на акционеров материнской компании"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  comprehensive_income_attributable_to_nci:
+    name: "Совокупный доход/(расход), приходящийся на неконтролирующие доли участия"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  basic_eps:
+    name: "Базовая прибыль на акцию"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  diluted_eps:
+    name: "Разводненная прибыль на акцию"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: income_statement
+
+  weighted_average_shares:
+    name: "Средневзвешенное количество обыкновенных акций в обращении"
+    method: source
+    time_type: period
+    unit: numeric
+    statement: income_statement
+
+  # =========================================================
+  # 1.2 БАЛАНС
+  # =========================================================
+
+  property_plant_and_equipment:
+    name: "Основные средства"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_assets
+    breakdowns:
+      by_asset_class:
+        dimensions:
+          asset_class:
+            land_and_buildings: "Земля и здания"
+            machinery_and_equipment: "Машины и оборудование"
+            transport: "Транспорт"
+            furniture_and_equipment: "Мебель и хозяйственный инвентарь"
+            mining_assets: "Добывающие активы"
+            construction_in_progress: "Незавершенное строительство"
+
+  right_of_use_assets:
+    name: "Активы в форме права пользования"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_assets
+
+  intangible_assets:
+    name: "Нематериальные активы"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_assets
+
+  non_current_financial_assets:
+    name: "Долгосрочные инвестиции в ценные бумаги и прочие финансовые активы"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_assets
+    breakdowns:
+      by_type:
+        dimensions:
+          financial_asset_type:
+            bank_deposits: "Банковские депозиты"
+            loans_issued: "Займы выданные"
+            debt_securities: "Долговые ценные бумаги"
+            equity_securities: "Долевые ценные бумаги"
+            other_financial_assets: "Прочие финансовые активы"
+
+  deferred_tax_assets:
+    name: "Отложенные налоговые активы"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_assets
+
+  non_current_receivables:
+    name: "Долгосрочная дебиторская задолженность"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_assets
+
+  restricted_cash:
+    name: "Денежные средства, ограниченные в использовании"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_assets
+
+  non_current_assets:
+    name: "Итого внеоборотные активы"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_assets
+
+  inventories:
+    name: "Запасы"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_assets
+    breakdowns:
+      by_type:
+        dimensions:
+          inventory_type:
+            raw_materials: "Сырье и материалы"
+            finished_goods_and_merchandise: "Готовая продукция и товары для перепродажи"
+            work_in_progress: "Незавершенное производство"
+            goods_in_transit: "Товары в пути"
+
+  trade_and_other_receivables:
+    name: "Торговая и прочая дебиторская задолженность"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_assets
+
+  current_financial_assets:
+    name: "Инвестиции в ценные бумаги и прочие финансовые активы — оборотные"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_assets
+    breakdowns:
+      by_type:
+        dimensions:
+          financial_asset_type:
+            bank_deposits: "Банковские депозиты"
+            loans_issued: "Займы выданные"
+            debt_securities: "Долговые ценные бумаги"
+            equity_securities: "Долевые ценные бумаги"
+            other_financial_assets: "Прочие финансовые активы"
+  
+  income_tax_prepayments:
+    name: "Авансовые платежи по налогу на прибыль"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_assets
+
+  recoverable_vat:
+    name: "НДС к возмещению"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_assets
+
+  cash_and_cash_equivalents:
+    name: "Денежные средства и их эквиваленты"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_assets
+
+  other_current_assets:
+    name: "Прочие оборотные активы"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_assets
+
+  current_assets:
+    name: "Итого оборотные активы"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_assets
+
+  assets:
+    name: "Итого активы"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: assets
+
+  share_capital:
+    name: "Акционерный капитал"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: equity
+
+  share_premium:
+    name: "Эмиссионный доход"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: equity
+
+  foreign_currency_translation_reserve:
+    name: "Резерв пересчета валют"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: equity
+
+  retained_earnings:
+    name: "Нераспределенная прибыль"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: equity
+
+  equity_attributable_to_owners_of_parent:
+    name: "Капитал, относимый на акционеров Материнской компании"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: equity
+
+  non_controlling_interests:
+    name: "Неконтролирующие доли участия"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: equity
+
+  equity:
+    name: "Итого капитал"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: equity
+
+  non_current_borrowings:
+    name: "Долгосрочные кредиты и займы"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_liabilities
+
+  non_current_lease_liabilities:
+    name: "Долгосрочные обязательства по аренде"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_liabilities
+
+  pension_obligations:
+    name: "Пенсионные обязательства"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_liabilities
+
+  non_current_land_restoration_provision:
+    name: "Долгосрочный резерв под рекультивацию земель"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_liabilities
+
+  deferred_tax_liabilities:
+    name: "Отложенные налоговые обязательства"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_liabilities
+
+  total_non_current_liabilities:
+    name: "Итого долгосрочные обязательства"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: non_current_liabilities
+
+  current_borrowings:
+    name: "Краткосрочные кредиты и займы, а также текущая часть долгосрочных кредитов и займов"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_liabilities
+    breakdowns:
+      by_maturity:
+        dimensions:
+          maturity:
+            on_demand: "По требованию"
+            within_one_month: "До 1 месяца"
+            one_to_three_months: "От 1 до 3 месяцев"
+            three_months_to_one_year: "От 3 месяцев до 1 года"
+
+  current_lease_liabilities:
+    name: "Текущая часть обязательств по аренде"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_liabilities
+
+  trade_and_other_payables:
+    name: "Торговая и прочая кредиторская задолженность"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_liabilities
+
+  current_land_reclamation_provision:
+    name: "Текущая часть резерва под рекультивацию земель"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_liabilities
+
+  income_tax_payable:
+    name: "Кредиторская задолженность по налогу на прибыль"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_liabilities
+
+  current_deferred_income:
+    name: "Отложенные доходы"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_liabilities
+
+  total_current_liabilities:
+    name: "Итого краткосрочные обязательства"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: current_liabilities
+
+  total_equity_and_liabilities:
+    name: "Итого капитал и обязательства"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: equity_and_liabilities
+
+  # =========================================================
+  # 1.3 ОТЧЕТ О ДВИЖЕНИИ ДЕНЕЖНЫХ СРЕДСТВ
+  # =========================================================
+
+  depreciation_and_amortization:
+    name: "Амортизация"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  loss_gain_on_disposal_of_property_plant_and_equipment:
+    name: "Убыток/(прибыль) от выбытия основных средств"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  change_in_expected_credit_losses_net:
+    name: "Изменение ожидаемых кредитных убытков, нетто"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  change_in_allowance_for_doubtful_advances:
+    name: "Изменение резерва по сомнительным долгам по авансам выданным"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  change_in_claims_and_litigation_provision:
+    name: "Изменение резерва по претензиям и искам"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  gain_on_revaluation_of_trading_securities:
+    name: "Прибыль от переоценки торговых ценных бумаг"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  change_in_inventory_obsolescence_provision:
+    name: "Изменение резерва под устаревшие запасы"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  loss_on_disposal_of_subsidiaries:
+    name: "Убыток от выбытия дочерних организаций"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  cash_flow_before_working_capital_changes:
+    name: "Денежные потоки от операционной деятельности до изменений оборотного капитала"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  change_in_trade_and_other_receivables:
+    name: "Изменение торговой и прочей дебиторской задолженности"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  change_in_recoverable_vat:
+    name: "Изменение НДС к возмещению"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  change_in_inventories:
+    name: "Изменение запасов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  change_in_trade_and_other_payables:
+    name: "Изменение торговой и прочей кредиторской задолженности"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  cash_generated_from_operations:
+    name: "Денежные средства, полученные от операционной деятельности"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  interest_paid:
+    name: "Проценты уплаченные"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  income_taxes_paid:
+    name: "Налог на прибыль уплаченный"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  net_cash_from_operating_activities:
+    name: "Денежные средства от операционной деятельности, нетто"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: operating_activities
+
+  capex:
+    name: "Приобретение основных средств"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  purchases_of_intangible_assets:
+    name: "Приобретение нематериальных активов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  proceeds_from_disposal_of_property_plant_and_equipment:
+    name: "Поступления от реализации основных средств"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  interest_received:
+    name: "Проценты полученные"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  loans_granted:
+    name: "Предоставленные займы"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  repayments_of_loans_received:
+    name: "Поступления от погашения выданных займов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  proceeds_from_sale_of_financial_assets:
+    name: "Поступления от реализации ценных бумаг и других финансовых активов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  purchases_of_financial_assets:
+    name: "Приобретение ценных бумаг и других финансовых активов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  short_term_bank_deposits_placed:
+    name: "Размещение краткосрочных банковских депозитов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  short_term_bank_deposits_withdrawn:
+    name: "Изъятие краткосрочных банковских депозитов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  net_cash_from_investing_activities:
+    name: "Денежные средства от инвестиционной деятельности, нетто"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: investing_activities
+
+  proceeds_from_borrowings:
+    name: "Привлечение кредитов и займов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: financing_activities
+
+  repayments_of_borrowings:
+    name: "Погашение кредитов и займов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: financing_activities
+
+  lease_principal_payments:
+    name: "Погашение основной суммы задолженности по аренде"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: financing_activities
+
+  dividends_paid_to_parent_shareholders:
+    name: "Дивиденды, уплаченные акционерам Материнской компании"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: financing_activities
+
+  net_cash_from_financing_activities:
+    name: "Денежные средства от финансовой деятельности, нетто"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: financing_activities
+
+  net_change_in_cash_and_cash_equivalents:
+    name: "Чистое изменение денежных средств и их эквивалентов"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: cash_reconciliation
+
+  effect_of_exchange_rates_on_cash_and_cash_equivalents:
+    name: "Влияние пересчета валют и курсовых разниц на денежные средства"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: cash_flow_statement
+    section: cash_reconciliation
+  
+  # =========================================================
+  # 1.4. ПРИМЕЧАНИЯ К ФИНАНСОВОЙ ОТЧЕТНОСТИ
+  # =========================================================
+
+  # ---------------------------------------------------------
+  # 1.4.1 РАСХОДЫ НА ПЕРСОНАЛ
+  # ---------------------------------------------------------
+
+  employee_benefit_expense:
+    name: "Расходы на заработную плату"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: notes
+    section: employee_benefits
+    breakdowns:
+      by_function:
+        dimensions:
+          function:
+            cost_of_sales: "Себестоимость продаж"
+            administration: "Административные расходы"
+            selling: "Коммерческие расходы"
+  
+  key_management_compensation:
+    name: "Вознаграждение ключевого управленческого персонала"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: notes
+    section: related_parties
+
+  # ---------------------------------------------------------
+  # 1.4.2 ОСНОВНЫЕ СРЕДСТВА
+  # ---------------------------------------------------------
+
+  additions_to_property_plant_and_equipment:
+    name: "Поступления основных средств"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: notes
+    section: property_plant_and_equipment_details
+    breakdowns:
+      by_asset_class:
+        dimensions:
+          asset_class:
+            land_and_buildings: "Земля и здания"
+            machinery_and_equipment: "Машины и оборудование"
+            transport: "Транспорт"
+            furniture_and_equipment: "Мебель и хозяйственный инвентарь"
+            mining_assets: "Добывающие активы"
+            construction_in_progress: "Незавершенное строительство"
+
+  # ---------------------------------------------------------
+  # 1.4.3 ДЕНЕЖНЫЕ СРЕДСТВА И ДЕПОЗИТЫ
+  # ---------------------------------------------------------
+
+  bank_deposits:
+    name: "Банковские депозиты"
+    method: source_or_calculated
+    time_type: point_in_time
+    unit: RUB
+    statement: null
+    section: liquidity
+
+  cash_and_bank_deposits:
+    name: "Денежные средства и банковские депозиты"
+    method: calculated
+    time_type: point_in_time
+    unit: RUB
+    statement: null
+    section: liquidity
+
+  # ---------------------------------------------------------
+  # 1.4.4 АКЦИИ
+  # ---------------------------------------------------------
+
+  ordinary_shares_issued:
+    name: "Количество выпущенных обыкновенных акций"
+    method: source
+    time_type: point_in_time
+    unit: numeric
+    statement: notes
+    section: share_capital_details
+
+  # ---------------------------------------------------------
+  # 1.4.5 ДОЛГ И ЛИКВИДНОСТЬ
+  # ---------------------------------------------------------
+
+  liabilities:
+    name: "Итого обязательства"
+    method: source_or_calculated
+    time_type: point_in_time
+    unit: RUB
+    statement: balance_sheet
+    section: liabilities
+
+  total_borrowings:
+    name: "Общая сумма кредитов и займов"
+    method: source_or_calculated
+    time_type: point_in_time
+    unit: RUB
+    statement: notes
+    section: debt_and_liquidity
+
+  long_term_borrowings_including_current_portion:
+    name: "Долгосрочные кредиты и займы, включая текущую часть"
+    method: source_or_calculated
+    time_type: point_in_time
+    unit: RUB
+    statement: notes
+    section: debt_and_liquidity
+    breakdowns:
+      by_maturity:
+        dimensions:
+          maturity:
+            current: "Текущая часть"
+            year_2: "Второй год"
+            year_3: "Третий год"
+            year_4: "Четвертый год"
+            thereafter: "Последующие годы"
+
+  total_lease_liabilities:
+    name: "Общая сумма обязательств по аренде"
+    method: source_or_calculated
+    time_type: point_in_time
+    unit: RUB
+    statement: notes
+    section: debt_and_liquidity
+
+  total_debt:
+    name: "Совокупный долг, включая обязательства по аренде"
+    method: calculated
+    time_type: point_in_time
+    unit: RUB
+    statement: null
+    section: debt_and_liquidity
+
+  net_debt:
+    name: "Чистый долг"
+    method: source_or_calculated
+    time_type: point_in_time
+    unit: RUB
+    statement: notes
+    section: debt_and_liquidity
+
+  unused_credit_facilities:
+    name: "Неиспользованные кредитные линии"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: notes
+    section: debt_and_liquidity
+
+  current_portion_of_long_term_borrowings:
+    name: "Текущая часть долгосрочных кредитов и займов"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: notes
+    section: debt_and_liquidity
+
+  # ---------------------------------------------------------
+  # 1.4.6 КАПИТАЛЬНЫЕ ОБЯЗАТЕЛЬСТВА
+  # ---------------------------------------------------------
+
+  capital_commitments:
+    name: "Договорные обязательства по приобретению основных средств"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: notes
+    section: commitments
+  
+  # ---------------------------------------------------------
+  # 1.4.7 СВЯЗАННЫЕ СТОРОНЫ
+  # ---------------------------------------------------------
+
+  related_party_transactions:
+    name: "Операции со связанными сторонами"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: notes
+    section: related_parties
+    breakdowns:
+      by_type:
+        dimensions:
+          transaction_type:
+            revenue: "Выручка"
+            expenses: "Расходы"
+            loans_issued: "Займы выданные"
+            loans_received: "Займы полученные"
+            loans_repaid: "Погашение займов"
+            asset_sales: "Продажа активов"
+            asset_purchases: "Приобретение активов"
+
+  related_party_receivables:
+    name: "Дебиторская задолженность связанных сторон"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: notes
+    section: related_parties
+
+  related_party_expected_credit_losses:
+    name: "Ожидаемые кредитные убытки по задолженности связанных сторон"
+    method: source
+    time_type: point_in_time
+    unit: RUB
+    statement: notes
+    section: related_parties
+
+# =========================================================
+# 2. РЫНОЧНЫЕ ПОКАЗАТЕЛИ
+# =========================================================
+
+  ebitda:
+    name: "EBITDA"
+    method: source
+    time_type: period
+    unit: RUB
+    statement: null
+    section: null
+
+  # market_cap:
+  #   name: "Рыночная капитализация"
+  #   method: source
+  #   time_type: point_in_time
+  #   unit: currency
+
+# =========================================================
+# 3. ОПЕРАЦИОННЫЕ ПОКАЗАТЕЛИ
+# =========================================================
+
+  # steel_production:
+  #   name: "Производство стали"
+  #   method: source
+  #   time_type: period
+  #   unit: tonnes

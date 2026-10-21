@@ -1,0 +1,167 @@
+# =========================================================
+# ОБЩИЙ НАБОР МЕТРИК
+# =========================================================
+
+common_metrics:
+
+  # Финансовые показатели, общие для большинства компаний
+  financial:
+
+  # =========================================================
+  # ОТЧЕТ О ФИНАНСОВЫХ РЕЗУЛЬТАТАХ И ПРОЧЕМ СОВОКУПНОМ ДОХОДЕ
+  # =========================================================
+
+    - revenue
+    - cost_of_sales
+    - gross_profit
+    - general_and_administrative_expenses
+    - selling_expenses
+    - other_operating_income_expenses_net
+    - operating_profit
+    - finance_income
+    - finance_costs
+    - net_foreign_exchange_gain_loss
+    - other_expenses_net
+    - profit_before_tax
+    - income_tax_expense
+    - net_income
+    - other_comprehensive_income_net_of_tax
+    - total_comprehensive_income
+    - net_income_attributable_to_parent
+    - net_income_attributable_to_nci
+    - comprehensive_income_attributable_to_parent
+    - comprehensive_income_attributable_to_nci
+    - basic_eps
+    - diluted_eps
+    - weighted_average_shares
+    - impairment_loss_on_assets
+
+   # =========================================================
+   # БАЛАНС
+   # =========================================================
+
+    - property_plant_and_equipment
+    - right_of_use_assets
+    - intangible_assets
+    - non_current_financial_assets
+    - deferred_tax_assets
+    - non_current_receivables
+    - restricted_cash
+    - non_current_assets
+    - inventories
+    - trade_and_other_receivables
+    - current_financial_assets
+    - income_tax_prepayments
+    - recoverable_vat
+    - cash_and_cash_equivalents
+    - other_current_assets
+    - current_assets
+    - assets
+    - share_capital
+    - share_premium
+    - foreign_currency_translation_reserve
+    - retained_earnings
+    - equity_attributable_to_owners_of_parent
+    - non_controlling_interests
+    - equity
+    - non_current_borrowings
+    - liabilities
+    - non_current_lease_liabilities
+    - pension_obligations
+    - deferred_tax_liabilities
+    - total_non_current_liabilities
+    - current_borrowings
+    - current_lease_liabilities
+    - trade_and_other_payables
+    - income_tax_payable
+    - current_deferred_income
+    - total_current_liabilities
+    - total_equity_and_liabilities
+
+   # =========================================================
+   # ОТЧЕТ О ДВИЖЕНИИ ДЕНЕЖНЫХ СРЕДСТВ
+   # =========================================================
+
+    - depreciation_and_amortization
+    - loss_gain_on_disposal_of_property_plant_and_equipment
+    - change_in_expected_credit_losses_net
+    - change_in_allowance_for_doubtful_advances
+    - change_in_claims_and_litigation_provision
+    - gain_on_revaluation_of_trading_securities
+    - change_in_inventory_obsolescence_provision
+    - loss_on_disposal_of_subsidiaries
+    - cash_flow_before_working_capital_changes
+    - change_in_trade_and_other_receivables
+    - change_in_recoverable_vat
+    - change_in_inventories
+    - change_in_trade_and_other_payables
+    - cash_generated_from_operations
+    - interest_paid
+    - income_taxes_paid
+    - net_cash_from_operating_activities
+    - capex
+    - purchases_of_intangible_assets
+    - proceeds_from_disposal_of_property_plant_and_equipment
+    - interest_received
+    - loans_granted
+    - repayments_of_loans_received
+    - proceeds_from_sale_of_financial_assets
+    - purchases_of_financial_assets
+    - short_term_bank_deposits_placed
+    - short_term_bank_deposits_withdrawn
+    - net_cash_from_investing_activities
+    - proceeds_from_borrowings
+    - repayments_of_borrowings
+    - lease_principal_payments
+    - dividends_paid_to_parent_shareholders
+    - net_cash_from_financing_activities
+    - net_change_in_cash_and_cash_equivalents
+    - effect_of_exchange_rates_on_cash_and_cash_equivalents
+
+   # =========================================================
+   # ПРИМЕЧАНИЯ К ФИНАНСОВОЙ ОТЧЕТНОСТИ
+   # =========================================================
+
+    - ebitda
+    - net_debt
+    - total_borrowings
+    - total_lease_liabilities
+    - total_debt
+    - employee_benefit_expense
+    - long_term_borrowings_including_current_portion
+    - related_party_receivables
+    - related_party_expected_credit_losses
+    - key_management_compensation
+    - related_party_transactions
+    - additions_to_property_plant_and_equipment
+    - current_portion_of_long_term_borrowings
+    - cash_and_bank_deposits
+    - ordinary_shares_issued
+    - bank_deposits
+    - unused_credit_facilities
+    - capital_commitments
+  
+  # Расчетные показатели рыночной оценки: P/E, EV/EBITDA и т.д.
+  valuation: []
+
+# =========================================================
+# ОТРАСЛИ
+# =========================================================
+
+industries:
+
+  ferrous_metallurgy:
+    name: "Черная металлургия"
+
+    # Метрики, добавляемые к общему набору
+    metrics:
+      financial:
+      - change_in_land_reclamation_provision
+      - non_current_land_restoration_provision
+      - current_land_reclamation_provision
+
+      # производственные и другие операционные показатели
+      operating: []
+
+      # расчетные показатели рыночной оценки компании
+      valuation: []

@@ -1,0 +1,323 @@
+companies:
+
+  MMK:
+
+  # =========================================================
+  # 1. ОСНОВНАЯ ИНФОРМАЦИЯ О КОМПАНИИ
+  # =========================================================
+
+    name: "Магнитогорский металлургический комбинат"
+    short_name: "ММК"
+
+    # ценные бумаги в обращении
+    securities:
+      common_stock:
+        ticker: MAGN
+        exchange: MOEX
+        isin: RU0009084396
+    
+    country: RU
+    # Ссылка на отрасль из industries.yaml
+    industry: ferrous_metallurgy
+
+  # =========================================================
+  # 2. ФИНАНСОВАЯ ОТЧЕТНОСТЬ
+  # =========================================================
+
+    reporting:
+      # Основной стандарт отчетности, возможные значения: IFRS, RAS
+      primary_standard: IFRS
+      # Валюта официальной отчетности
+      currency: RUB
+      # Тип финансового года
+      fiscal_year_end: "12-31"
+
+  # =========================================================
+  # 3. МЕТРИКИ И СЕГМЕНТЫ, СПЕЦИФИЧНЫЕ ДЛЯ КОМПАНИИ
+  # =========================================================
+    segments: &mmk_segments
+      steel_russia: "Производство металлопродукции (Россия)"
+      steel_international: "Производство металлопродукции (международный)"
+      coal_mining: "Добыча угля"
+
+    metrics:
+      # Метрики, которые нужно добавить к стандартному набору из industries.yaml
+      additional: []
+      # Метрики из industries.yaml, которые для этой компании не нужны
+      exclude: []
+      
+      # Индивидуальные настройки существующих метрик
+      overrides:
+        
+        revenue:          
+          # Где получить общее значение показателя     
+          preferred_source: official_ifrs
+          sources:
+            official_ifrs:
+              statement: income_statement
+              source_label: "Выручка"
+            official_presentation:
+              source_label: "Выручка"
+          # Какие детализации этого же показателя собираем
+          breakdowns:
+            by_product:
+              dimensions:
+                product:
+                  metal_products: "Металлопродукция"
+                  other_products: "Прочая продукция"
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ВЫРУЧКА"
+                  source_table: "По видам продукции (включая услуги по транспортировке)"            
+            by_segment:
+              dimensions:
+                segment: *mmk_segments
+                sales_type:
+                  external: "Продажи внешним покупателям"
+                  intersegment: "Продажи между сегментами"
+                  total: "Итого выручка"
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ИНФОРМАЦИЯ ПО СЕГМЕНТАМ"
+                  total_column: "Итого"
+                  elimination_column: "Исключение межсегментных операций"
+
+        ebitda:
+          preferred_source: official_ifrs
+          sources:
+            official_ifrs:
+              statement: notes
+              source_note: "ИНФОРМАЦИЯ ПО СЕГМЕНТАМ"
+              source_label: "EBITDA по сегменту"
+              source_column: "Итого"
+            official_presentation:
+              source_label: "EBITDA"
+          breakdowns:
+            by_segment:
+              dimensions:
+                segment: *mmk_segments
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ИНФОРМАЦИЯ ПО СЕГМЕНТАМ"
+                  source_label: "EBITDA по сегменту"
+                  total_column: "Итого"
+                  elimination_column: "Исключение межсегментных операций"
+        
+        net_income:
+          preferred_source: official_ifrs
+          sources:
+            official_ifrs:
+              statement: income_statement
+            official_presentation:
+              source_label: "Чистая прибыль (убыток)"
+
+        assets:
+          preferred_source: official_ifrs
+          sources:
+            official_ifrs:
+              statement: balance_sheet
+              source_label: "ИТОГО АКТИВЫ"
+          breakdowns:
+            by_segment:
+              dimensions:
+                segment: *mmk_segments
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ИНФОРМАЦИЯ ПО СЕГМЕНТАМ"
+                  source_label: "Итого активы"
+                  total_column: "Итого"
+                  elimination_column: "Исключение межсегментных операций"
+        
+        liabilities:
+          preferred_source: official_ifrs
+          sources:
+            official_ifrs:
+              statement: notes
+              source_note: "ИНФОРМАЦИЯ ПО СЕГМЕНТАМ"
+              source_label: "Итого обязательства"
+              source_column: "Итого"
+          breakdowns:
+            by_segment:
+              dimensions:
+                segment: *mmk_segments
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ИНФОРМАЦИЯ ПО СЕГМЕНТАМ"
+                  source_label: "Итого обязательства"
+                  total_column: "Итого"
+                  elimination_column: "Исключение межсегментных операций"
+        
+        # где искать детализацию finance_income у ММК
+        finance_income:
+          breakdowns:
+            by_type:
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ФИНАНСОВЫЕ ДОХОДЫ"
+        
+        finance_costs:
+          breakdowns:
+            by_type:
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ФИНАНСОВЫЕ РАСХОДЫ"
+        
+        property_plant_and_equipment:
+          breakdowns:
+            by_asset_class:
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ОСНОВНЫЕ СРЕДСТВА"
+                  source_table: "Остаточная стоимость"
+                  total_column: "Итого"
+        
+        additions_to_property_plant_and_equipment:
+          breakdowns:
+            by_asset_class:
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ОСНОВНЫЕ СРЕДСТВА"
+                  source_table: "Стоимость"
+                  source_label: "Поступления"
+                  total_column: "Итого"
+        
+        current_financial_assets:
+          breakdowns:
+            by_type:
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ИНВЕСТИЦИИ В ЦЕННЫЕ БУМАГИ И ПРОЧИЕ ФИНАНСОВЫЕ АКТИВЫ"
+                  source_table: "Краткосрочные инвестиции"
+                  total_label: "Итого краткосрочные инвестиции"
+
+        non_current_financial_assets:
+          breakdowns:
+            by_type:
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ИНВЕСТИЦИИ В ЦЕННЫЕ БУМАГИ И ПРОЧИЕ ФИНАНСОВЫЕ АКТИВЫ"
+                  source_table: "Долгосрочные инвестиции"
+                  total_label: "Итого долгосрочные инвестиции"
+        
+        inventories:
+          breakdowns:
+            by_type:
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ЗАПАСЫ"
+                  total_label: "Итого"
+        
+        long_term_borrowings_including_current_portion:
+          breakdowns:
+            by_maturity:
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "ДОЛГОСРОЧНЫЕ КРЕДИТЫ И ЗАЙМЫ"
+                  source_table: "График погашения задолженности"
+        
+        net_debt:
+          sources:
+            official_ifrs:
+              statement: notes
+              source_note: "ДОЛГОСРОЧНЫЕ КРЕДИТЫ И ЗАЙМЫ"
+              source_table: "Сверка чистого долга"
+              source_column: "Итого"
+        
+        current_portion_of_long_term_borrowings:
+          sources:
+            official_ifrs:
+              statement: notes
+              source_note: "КРАТКОСРОЧНЫЕ КРЕДИТЫ И ЗАЙМЫ, А ТАКЖЕ ТЕКУЩАЯ ЧАСТЬ ДОЛГОСРОЧНЫХ КРЕДИТОВ И ЗАЙМОВ"
+              source_table: "Текущая часть долгосрочных кредитов и займов"
+              source_label: "Итого"
+        
+        current_borrowings:
+          breakdowns:
+            by_maturity:
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "КРАТКОСРОЧНЫЕ КРЕДИТЫ И ЗАЙМЫ, А ТАКЖЕ ТЕКУЩАЯ ЧАСТЬ ДОЛГОСРОЧНЫХ КРЕДИТОВ И ЗАЙМОВ"
+                  source_table: "График погашения краткосрочных и текущей части долгосрочных кредитов и займов"
+        
+        related_party_receivables:
+          sources:
+            official_ifrs:
+              statement: notes
+              source_note: "СВЯЗАННЫЕ СТОРОНЫ"
+              source_table: "Операции с прочими связанными сторонами"
+              source_label: "Торговая и прочая дебиторская задолженность"
+
+        related_party_expected_credit_losses:
+          sources:
+            official_ifrs:
+              statement: notes
+              source_note: "СВЯЗАННЫЕ СТОРОНЫ"
+              source_table: "Операции с прочими связанными сторонами"
+              source_label: "Ожидаемые кредитные убытки"
+          
+        key_management_compensation:
+          sources:
+            official_ifrs:
+              statement: notes
+              source_note: "СВЯЗАННЫЕ СТОРОНЫ"
+              source_table: "Вознаграждение ключевого управленческого персонала Группы"
+          
+        related_party_transactions:
+          breakdowns:
+            by_type:
+              sources:
+                official_ifrs:
+                  statement: notes
+                  source_note: "СВЯЗАННЫЕ СТОРОНЫ"
+                  source_table: "Операции с прочими связанными сторонами"
+
+  # =========================================================
+  # 4. ИСТОЧНИКИ ДАННЫХ
+  # =========================================================
+
+    sources:
+
+      # 4.1 МСФО
+      official_ifrs:
+        enabled: true
+        type: pdf
+        origin: official
+        priority: 1
+        #TO DO: url с которого загружаем данные 
+        url: "https://www.e-disclosure.ru/portal/files.aspx?id=9&type=4"
+        # Какой обработчик использовать для поиска и скачивания файлов
+        downloader: interfax
+        # Как файлы представлены на странице источника
+        download_format: zip
+
+      # 4.2 Официальные презентации компании
+      official_presentation:
+        enabled: false
+        type: pdf
+        origin: official
+        priority: 2
+        #TO DO: url с которого загружаем данные 
+        url: "..."
+
+      # 4.3 Smart-Lab
+      smartlab:
+        enabled: false
+        type: html
+        origin: aggregator
+        priority: 3
+        #TO DO: url с которого загружаем данные
+        url: "..."
