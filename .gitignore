@@ -12,7 +12,7 @@ env/
 .env.*
 !.env.example
 
-# Jupyter
+# Jupyter Notebook
 .ipynb_checkpoints/
 
 # Testing
@@ -25,6 +25,23 @@ env/
 # Logs
 *.log
 
-# Downloaded financial reports
-data/raw/
-data/downloads/
+# Certificates and private keys
+*.cer
+*.crt
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Downloaded market data
+/data/
+/EDA/data/
+*.parquet
+
+# Temporary files
+*.tmp
