@@ -1,0 +1,49 @@
+{
+    "timezone": "Europe/Moscow",
+    "n_samples": 1572853,
+    "test_size": 0.15,
+    "n_splits": 5,
+    "initial_train_ratio": 0.4,
+    "random_state": 42,
+    "development_end_pos": 1336684,
+    "test_start_pos": 1336684,
+    "test_start_date": "2026-01-20T00:00:00+03:00",
+    "folds": [
+        {
+            "fold": 1,
+            "train_start_pos": 0,
+            "train_end_pos": 534291,
+            "val_start_pos": 534291,
+            "val_end_pos": 694410
+        },
+        {
+            "fold": 2,
+            "train_start_pos": 0,
+            "train_end_pos": 694410,
+            "val_start_pos": 694410,
+            "val_end_pos": 855435
+        },
+        {
+            "fold": 3,
+            "train_start_pos": 0,
+            "train_end_pos": 855435,
+            "val_start_pos": 855435,
+            "val_end_pos": 1015074
+        },
+        {
+            "fold": 4,
+            "train_start_pos": 0,
+            "train_end_pos": 1015074,
+            "val_start_pos": 1015074,
+            "val_end_pos": 1176193
+        },
+        {
+            "fold": 5,
+            "train_start_pos": 0,
+            "train_end_pos": 1176193,
+            "val_start_pos": 1176193,
+            "val_end_pos": 1336684
+        }
+    ],
+    "cv_strategy": "purged_expanding_window"
+}
