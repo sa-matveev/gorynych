@@ -1,0 +1,11 @@
+.env
+.env.*
+.git
+.venv
+**/__pycache__
+.pytest_cache
+tests
+requirements-dev.txt
+predictions.sqlite3*
+ridge_clean.json
+ridge_clean_request.json
