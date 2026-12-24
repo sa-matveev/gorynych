@@ -1,0 +1,44 @@
+name: gorynych
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gorynych
+      POSTGRES_USER: gorynych
+      POSTGRES_PASSWORD: "${GORYNYCH_POSTGRES_PASSWORD:?Run python setup_env.py first}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgresql+psycopg://gorynych:${GORYNYCH_POSTGRES_PASSWORD:?Run python setup_env.py first}@db:5432/gorynych"
+      ADMIN_USERNAME: "${GORYNYCH_ADMIN_USERNAME:?Run python setup_env.py first}"
+      ADMIN_PASSWORD_HASH: "${GORYNYCH_ADMIN_PASSWORD_HASH:?Run python setup_env.py first}"
+      JWT_SECRET: "${GORYNYCH_JWT_SECRET:?Run python setup_env.py first}"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - type: bind
+        source: ./ridge_clean.json
+        target: /app/ridge_clean.json
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:
